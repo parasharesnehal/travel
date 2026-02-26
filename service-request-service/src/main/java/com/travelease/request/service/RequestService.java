@@ -1,0 +1,1 @@
+package com.travelease.request.service; import com.travelease.request.dto.RequestDtos.*; import java.util.*; public interface RequestService { RequestResponse create(CreateRequest request,String role); List<RequestResponse> list(Long stayId,String type,String status); RequestResponse get(Long id); RequestResponse updateStatus(Long id,UpdateStatusRequest request,String role); }

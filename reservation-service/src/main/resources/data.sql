@@ -1,0 +1,1 @@
+INSERT INTO reservations(reservation_id,guest_id,property_id,room_type_id,check_in_date,check_out_date,guests_count,status,created_at) VALUES (1,5,1,1,'2025-06-01','2025-06-05',2,'Confirmed',NOW()),(2,5,1,2,'2025-07-10','2025-07-12',2,'Confirmed',NOW());

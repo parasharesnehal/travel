@@ -1,0 +1,1 @@
+package com.travelease.billing.service; import com.travelease.billing.dto.BillingDtos.*; import java.util.*; public interface BillingService { BillResponse create(BillCreateRequest request); List<BillResponse> list(Long stayId); BillResponse get(Long id); BillResponse close(Long id,String role); }

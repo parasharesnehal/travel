@@ -1,0 +1,3 @@
+package com.travelease.reservation.repository;
+import com.travelease.reservation.entity.*; import org.springframework.data.jpa.repository.*; import org.springframework.data.repository.query.Param; import java.time.LocalDate; import java.util.*;
+public interface ReservationRepository extends JpaRepository<Reservation,Long>{ @Query("select count(r) from Reservation r where r.roomTypeId=:roomTypeId and r.status='Confirmed' and r.checkInDate < :checkOut and r.checkOutDate > :checkIn") long countOverlap(@Param("roomTypeId") Long roomTypeId,@Param("checkIn") LocalDate checkIn,@Param("checkOut") LocalDate checkOut); }

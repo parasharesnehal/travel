@@ -1,0 +1,1 @@
+package com.travelease.property.repository; import com.travelease.property.entity.RoomType; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface RoomTypeRepository extends JpaRepository<RoomType,Long>{List<RoomType> findByPropertyId(Long propertyId);} 

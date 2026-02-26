@@ -1,0 +1,1 @@
+package com.travelease.request.repository; import com.travelease.request.entity.ServiceRequest; import org.springframework.data.jpa.repository.JpaRepository; public interface ServiceRequestRepository extends JpaRepository<ServiceRequest,Long>{}
