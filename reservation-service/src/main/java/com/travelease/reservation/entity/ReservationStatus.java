@@ -1,0 +1,1 @@
+package com.travelease.reservation.entity; public enum ReservationStatus {Confirmed,Cancelled,NoShow}

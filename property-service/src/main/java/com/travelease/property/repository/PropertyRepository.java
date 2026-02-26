@@ -1,0 +1,1 @@
+package com.travelease.property.repository; import com.travelease.property.entity.*; import org.springframework.data.jpa.repository.JpaRepository; import java.util.*; public interface PropertyRepository extends JpaRepository<Property,Long>{List<Property> findByStatus(StatusEnums.PropertyStatus status);} 

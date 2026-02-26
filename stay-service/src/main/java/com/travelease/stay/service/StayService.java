@@ -1,0 +1,1 @@
+package com.travelease.stay.service; import com.travelease.stay.dto.StayDtos.*; import java.util.*; public interface StayService { StayResponse checkin(CheckInRequest request,String role); StayResponse checkout(Long stayId,String role); StayResponse get(Long id); java.util.List<StayResponse> list(String status,Long propertyId); }

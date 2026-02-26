@@ -1,0 +1,3 @@
+INSERT INTO properties(property_id,name,location,rating,status) VALUES (1,'Grand Azure Hotel','Miami',4.7,'Active'),(2,'Sunset Resort','Goa',4.5,'Active');
+INSERT INTO room_types(room_type_id,property_id,name,capacity,base_rate) VALUES (1,1,'Standard',2,99),(2,1,'Deluxe',3,149),(3,1,'Suite',4,249),(4,2,'Standard',2,99),(5,2,'Deluxe',3,149),(6,2,'Suite',4,249);
+INSERT INTO rooms(room_id,room_type_id,room_number,floor,status) VALUES (1,1,'101',1,'Available'),(2,1,'102',1,'Occupied'),(3,2,'201',2,'Available'),(4,3,'301',3,'Cleaning'),(5,3,'302',3,'Maintenance'),(6,4,'101',1,'Available'),(7,4,'102',1,'Occupied'),(8,5,'201',2,'Available'),(9,6,'301',3,'Cleaning'),(10,6,'302',3,'Available');

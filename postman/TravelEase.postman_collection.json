@@ -1,0 +1,24 @@
+{
+  "info": {"name": "TravelEase", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [
+    {"key":"baseUrl","value":"http://localhost:8080"},
+    {"key":"guestToken","value":""},
+    {"key":"adminToken","value":""},
+    {"key":"frontDeskToken","value":""},
+    {"key":"reservationId","value":"1"},
+    {"key":"stayId","value":"1"},
+    {"key":"billId","value":"1"},
+    {"key":"requestId","value":"1"}
+  ],
+  "item": [
+    {"name":"Auth Service","item":[
+      {"name":"POST Login as Guest","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/login","body":{"mode":"raw","raw":"{\n  \"email\": \"guest1@travelease.com\",\n  \"password\": \"password123\"\n}"}},"event":[{"listen":"test","script":{"exec":["const res = pm.response.json();","pm.collectionVariables.set(\"guestToken\", res.data.token);"]}}]},
+      {"name":"POST Login as Admin","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/auth/login","body":{"mode":"raw","raw":"{\n  \"email\": \"admin@travelease.com\",\n  \"password\": \"password123\"\n}"}},"event":[{"listen":"test","script":{"exec":["const res = pm.response.json();","pm.collectionVariables.set(\"adminToken\", res.data.token);"]}}]}
+    ]},
+    {"name":"Property Service","item":[{"name":"GET Get All Properties","request":{"method":"GET","url":"{{baseUrl}}/api/properties"}}]},
+    {"name":"Reservation Service","item":[{"name":"GET Check Availability","request":{"method":"GET","url":"{{baseUrl}}/api/availability?propertyId=1&checkIn=2025-06-01&checkOut=2025-06-05&guests=2"}}]},
+    {"name":"Stay Service","item":[{"name":"POST Check In","request":{"method":"POST","header":[{"key":"Authorization","value":"Bearer {{frontDeskToken}}"},{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/api/stays/checkin","body":{"mode":"raw","raw":"{\"reservationId\":1}"}}}]},
+    {"name":"Service Requests","item":[{"name":"GET Get Requests by Stay","request":{"method":"GET","url":"{{baseUrl}}/api/service-requests?stayId={{stayId}}"}}]},
+    {"name":"Billing Service","item":[{"name":"GET Get Bill by ID","request":{"method":"GET","url":"{{baseUrl}}/api/bills/{{billId}}"}}]}
+  ]
+}

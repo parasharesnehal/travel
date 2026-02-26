@@ -1,0 +1,1 @@
+package com.travelease.property.entity; public class StatusEnums { public enum PropertyStatus {Active, Inactive} public enum RoomStatus{Available,Occupied,Cleaning,Maintenance} public enum RoomTypeName{Standard,Deluxe,Suite}}

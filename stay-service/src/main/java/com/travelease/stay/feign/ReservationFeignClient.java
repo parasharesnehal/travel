@@ -1,0 +1,1 @@
+package com.travelease.stay.feign; import org.springframework.cloud.openfeign.FeignClient; import org.springframework.web.bind.annotation.*; import java.util.Map; @FeignClient(name="reservation-service") public interface ReservationFeignClient { @GetMapping("/api/reservations/{id}") Map<String,Object> getReservation(@PathVariable Long id); }

@@ -1,0 +1,4 @@
+package com.travelease.reservation.entity;
+import jakarta.persistence.*; import lombok.*; import java.time.*;
+@Entity @Table(name="reservations") @Data @NoArgsConstructor @AllArgsConstructor @Builder
+public class Reservation { @Id @GeneratedValue(strategy=GenerationType.IDENTITY) @Column(name="reservation_id") private Long reservationId; @Column(name="guest_id") private Long guestId; @Column(name="property_id") private Long propertyId; @Column(name="room_type_id") private Long roomTypeId; @Column(name="check_in_date") private LocalDate checkInDate; @Column(name="check_out_date") private LocalDate checkOutDate; @Column(name="guests_count") private Integer guestsCount; @Enumerated(EnumType.STRING) private ReservationStatus status; @Column(name="created_at") private LocalDateTime createdAt; @PrePersist void p(){if(createdAt==null)createdAt=LocalDateTime.now();}}

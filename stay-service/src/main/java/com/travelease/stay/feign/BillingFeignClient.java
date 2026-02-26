@@ -1,0 +1,1 @@
+package com.travelease.stay.feign; import org.springframework.cloud.openfeign.FeignClient; import org.springframework.web.bind.annotation.*; import java.util.Map; @FeignClient(name="billing-service") public interface BillingFeignClient { @PostMapping("/api/bills") Map<String,Object> createBill(@RequestBody Map<String,Object> request); }
